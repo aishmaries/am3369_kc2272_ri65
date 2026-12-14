@@ -2,7 +2,7 @@
 
 ECE 4760 final project website by aish, keira, and raidul.
 
-Live site: https://aishmaries.github.io/amm3369_kc2272_ri65/
+Live site: https://aishmaries.github.io/am3369_kc2272_ri65/
 
 ## Folder layout
 
