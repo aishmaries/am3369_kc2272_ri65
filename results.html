@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results | Bomb Defusal Manual</title>
+  <link rel="icon" href="images/tag.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo-link" href="index.html" title="Home"><img src="images/logo.png" alt="Bomb Defusal Manual logo (home)"></a>
+      <button class="menu-toggle" aria-expanded="false">&#9776; Menu</button>
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+        <li><a href="introduction.html">Introduction</a></li>
+        <li><a href="high-level-design.html">High Level Design</a></li>
+        <li class="has-menu">
+          <button class="submenu-btn" aria-expanded="false">Modules &#9662;</button>
+          <ul class="submenu">
+            <li><a href="timer.html">The Timer</a></li>
+            <li><a href="rfid.html">The Tags (RFID)</a></li>
+            <li><a href="lcd.html">The Screen (LCD)</a></li>
+            <li><a href="buttons.html">The Buttons</a></li>
+            <li><a href="morse-code.html">Morse Code</a></li>
+            <li><a href="fuse.html">The Fuse &amp; Power</a></li>
+          </ul>
+        </li>
+        <li><a href="results.html" aria-current="page">Results</a></li>
+        <li><a href="conclusions.html">Conclusions</a></li>
+        <li><a href="appendices.html">Appendices</a></li>
+        <li><a href="manual.html">Manual</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page">
+      <h1 class="subject">On the subject of the results</h1>
+      <p class="subtitle">Results of the Design</p>
+    <nav class="toc" aria-label="On this page">
+      On this page:
+      <ol>
+        <li><a href="#data">Test data, scope traces and waveforms</a></li>
+        <li><a href="#speed">Speed of execution</a></li>
+        <li><a href="#accuracy">Accuracy</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a href="#usability">Usability</a></li>
+      </ol>
+    </nav>
+
+      <section id="data">
+        <h2>Test data, scope traces and waveforms</h2>
+        <p class="todo">Add scope captures, logic analyzer traces and test results. Caption each one.</p>
+        <div class="grid-2">
+          <figure><div class="placeholder-fig">[ SCOPE TRACE &mdash; e.g. servo PWM ]</div><figcaption>Fig. R1 &mdash; [caption]</figcaption></figure>
+          <figure><div class="placeholder-fig">[ SCOPE TRACE &mdash; e.g. timer beep / speaker ]</div><figcaption>Fig. R2 &mdash; [caption]</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="speed">
+        <h2>Speed of execution</h2>
+        <p class="todo">Hesitation, flicker, responsiveness and concurrency: does the display flicker, how fast do buttons and tags respond, do the modules run at the same time without blocking each other?</p>
+        <table>
+          <tr><th>Measurement</th><th>Value</th><th>How it was measured</th></tr>
+          <tr><td>[button press &rarr; response]</td><td>[ms]</td><td>[method]</td></tr>
+          <tr><td>[RFID tag read time]</td><td>[ms]</td><td>[method]</td></tr>
+          <tr><td>[LCD frame rate]</td><td>[fps]</td><td>[method]</td></tr>
+        </table>
+      </section>
+
+      <section id="accuracy">
+        <h2>Accuracy</h2>
+        <p class="todo">Countdown accuracy against a stopwatch, morse code timing, servo speed vs. the timer, tone frequencies, etc.</p>
+      </section>
+
+      <section id="safety">
+        <h2>Safety</h2>
+        <p class="todo">How you enforced safety: power supply limits, enclosed wiring, no exposed mains, current limiting on LEDs, the fuse being only string and paper, etc.</p>
+      </section>
+
+      <section id="usability">
+        <h2>Usability</h2>
+        <p class="todo">How easy it was for you and for other people to play. Include playtest observations and feedback.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Bomb Defusal Manual &middot; a project by aish, keira, and raidul &middot; ECE 4760, Cornell University
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

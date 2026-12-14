@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Buttons | Bomb Defusal Manual</title>
+  <link rel="icon" href="images/tag.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo-link" href="index.html" title="Home"><img src="images/logo.png" alt="Bomb Defusal Manual logo (home)"></a>
+      <button class="menu-toggle" aria-expanded="false">&#9776; Menu</button>
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+        <li><a href="introduction.html">Introduction</a></li>
+        <li><a href="high-level-design.html">High Level Design</a></li>
+        <li class="has-menu current">
+          <button class="submenu-btn" aria-expanded="false">Modules &#9662;</button>
+          <ul class="submenu">
+            <li><a href="timer.html">The Timer</a></li>
+            <li><a href="rfid.html">The Tags (RFID)</a></li>
+            <li><a href="lcd.html">The Screen (LCD)</a></li>
+            <li><a href="buttons.html" aria-current="page">The Buttons</a></li>
+            <li><a href="morse-code.html">Morse Code</a></li>
+            <li><a href="fuse.html">The Fuse &amp; Power</a></li>
+          </ul>
+        </li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="conclusions.html">Conclusions</a></li>
+        <li><a href="appendices.html">Appendices</a></li>
+        <li><a href="manual.html">Manual</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page">
+      <h1 class="subject">On the subject of buttons</h1>
+      <p class="subtitle">A needy module: players press the buttons matching the birds in the manual.</p>
+
+      <div class="module-top">
+        <figure class="photo">
+          <img src="images/modules/buttons.jpg" alt="Buttons module">
+          <figcaption>Buttons module, as built.</figcaption>
+        </figure>
+        <aside class="spec-card">
+          <span class="stamp">MODULE 4</span>
+          <h3>Module spec</h3>
+          <dl>
+            <dt>Built by</dt><dd>[team member]</dd>
+            <dt>Parts on the panel</dt><dd>4 colored push buttons (blue, red, tan, yellow), green &ldquo;solved&rdquo; LED</dd>
+            <dt>Microcontroller</dt><dd>[Pico / Pico W / Pico 2]</dd>
+            <dt>Manual</dt><dd><a href="manual.html#page-6">Page 6</a></dd>
+          </dl>
+        </aside>
+      </div>
+
+    <nav class="toc" aria-label="On this page">
+      On this page:
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#hardware">Hardware details</a></li>
+        <li><a href="#program">Program details</a></li>
+        <li><a href="#tricky">What was tricky</a></li>
+        <li><a href="#didnt-work">Things that did not work</a></li>
+        <li><a href="#borrowed">Code and designs from others</a></li>
+        <li><a href="#ai">AI use</a></li>
+        <li><a href="#manual">From the manual</a></li>
+      </ol>
+    </nav>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p class="todo">What the player sees and does, and how the module decides it is solved or gives a strike.</p>
+      </section>
+
+      <section id="hardware">
+        <h2>Hardware details</h2>
+        <p class="todo">Every part, how it is wired, and pin numbers. Write it so someone else could build this module from your description. Link the schematic in the Appendices.</p>
+        <table>
+          <tr><th>Part</th><th>Pico pin(s)</th><th>Notes</th></tr>
+          <tr><td>[part]</td><td>[GPIO]</td><td>[notes]</td></tr>
+          <tr><td>[part]</td><td>[GPIO]</td><td>[notes]</td></tr>
+        </table>
+      </section>
+
+      <section id="program">
+        <h2>Program details</h2>
+        <p class="todo">How the code is organized: threads/protothreads, interrupts, state machine, timing. Link the full listing in the Appendices.</p>
+      </section>
+
+      <section id="tricky">
+        <h2>What was tricky</h2>
+        <p class="todo">The parts of the code or hardware that were hardest to get right, and how you solved them.</p>
+      </section>
+
+      <section id="didnt-work">
+        <h2>Things that did not work</h2>
+        <p class="todo">Approaches you tried and abandoned, and why.</p>
+      </section>
+
+      <section id="borrowed">
+        <h2>Code and designs from others</h2>
+        <p class="todo">Name every library, course example, or design you used (for example, course demo code or a sensor library), with links.</p>
+      </section>
+
+      <section id="ai">
+        <h2>AI use</h2>
+        <p class="todo">How AI tools were used on this module, if at all: what you asked, what you kept, and what you had to fix.</p>
+      </section>
+
+      <section id="manual">
+        <h2>From the manual</h2>
+        <p>The page players read to solve this module (<a href="manual.html#page-6">open in the manual viewer</a>):</p>
+        <figure class="photo manual-ref">
+          <img src="manual/page-6.jpg" alt="Manual page: on the subject of buttons">
+          <figcaption>Manual, page 6.</figcaption>
+        </figure>
+      </section>
+      <nav class="pager" aria-label="Module navigation">
+        <a href="lcd.html">&larr; The Screen (LCD)</a>
+        <a href="morse-code.html">Morse Code &rarr;</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Bomb Defusal Manual &middot; a project by aish, keira, and raidul &middot; ECE 4760, Cornell University
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
