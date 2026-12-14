@@ -46,12 +46,8 @@ a:hover { color: var(--ink); }
 /* ---------- Header / navigation ---------- */
 
 .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 50;
-  background: rgba(233, 216, 182, 0.94);
-  backdrop-filter: blur(4px);
-  border-bottom: 2px dashed var(--ink-soft);
 }
 
 .header-inner {
@@ -68,43 +64,59 @@ a:hover { color: var(--ink); }
 .logo-link:hover img { transform: rotate(-3deg) scale(1.04); }
 
 .menu-toggle {
-  display: none;
   margin-left: auto;
   font-family: var(--type);
   font-size: 16px;
-  background: none;
+  background: var(--paper-light);
   border: 2px solid var(--ink);
   color: var(--ink);
-  padding: 4px 12px;
+  padding: 5px 14px;
   cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: .05em;
 }
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] { background: var(--ink); color: var(--paper-light); }
 
-.main-nav { margin-left: auto; }
+/* The menu is hidden until the Menu button is clicked */
+.main-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 20px;
+  width: 270px;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  background: var(--paper-light);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 rgba(42, 33, 24, .35);
+  margin-top: 6px;
+}
+.main-nav.open { display: block; }
 .main-nav > ul {
   list-style: none;
   margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 6px;
-  align-items: center;
+  padding: 6px 0;
 }
+.main-nav li + li { border-top: 1px dashed rgba(42, 33, 24, .3); }
 .main-nav a,
 .main-nav .submenu-btn {
   display: block;
+  width: 100%;
+  text-align: left;
   font-family: var(--type);
   font-size: 15px;
   text-transform: uppercase;
   letter-spacing: .04em;
   color: var(--ink);
   text-decoration: none;
-  padding: 6px 9px;
+  padding: 9px 18px;
   background: none;
   border: none;
   cursor: pointer;
 }
 .main-nav a:hover,
-.main-nav .submenu-btn:hover { color: var(--red); }
+.main-nav .submenu-btn:hover { color: var(--red); background: rgba(42, 33, 24, .06); }
 .main-nav a[aria-current="page"],
 .main-nav .has-menu.current > .submenu-btn {
   text-decoration: underline;
@@ -113,24 +125,16 @@ a:hover { color: var(--ink); }
   text-underline-offset: 5px;
 }
 
-.has-menu { position: relative; }
+.header-inner { position: relative; }
 .submenu {
   list-style: none;
-  margin: 0;
-  padding: 6px 0;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  min-width: 210px;
-  background: var(--paper-light);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 rgba(42, 33, 24, .35);
+  margin: 0 0 6px 18px;
+  padding: 0;
+  border-left: 2px solid var(--ink);
   display: none;
 }
-.has-menu:hover .submenu,
-.has-menu:focus-within .submenu,
 .has-menu.open .submenu { display: block; }
-.submenu a { padding: 6px 14px; }
+.submenu a { padding: 6px 14px; font-size: 14px; }
 
 /* ---------- Page layout ---------- */
 
@@ -165,7 +169,7 @@ h2 {
 }
 h3 { font-size: 19px; margin: 28px 0 8px; text-transform: uppercase; letter-spacing: .04em; }
 
-section { scroll-margin-top: 90px; }
+section { scroll-margin-top: 20px; }
 
 /* Placeholder text — delete the class once real text is in */
 .todo {
@@ -532,15 +536,6 @@ summary { cursor: pointer; font-family: var(--type); text-transform: uppercase; 
 /* ---------- Responsive ---------- */
 
 @media (max-width: 960px) {
-  .menu-toggle { display: block; }
-  .main-nav { display: none; width: 100%; }
-  .main-nav.open { display: block; }
-  .header-inner { flex-wrap: wrap; }
-  .main-nav > ul { flex-direction: column; align-items: stretch; padding-bottom: 8px; }
-  .submenu { position: static; box-shadow: none; border: none; border-left: 2px solid var(--ink); margin-left: 12px; background: transparent; }
-  .has-menu:hover .submenu { display: none; }
-  .has-menu.open .submenu, .has-menu:focus-within .submenu { display: block; }
-
   .stage {
     grid-template-columns: 1fr;
     grid-template-areas: "box" "tl" "tr";
@@ -550,6 +545,7 @@ summary { cursor: pointer; font-family: var(--type); text-transform: uppercase; 
 }
 
 @media (max-width: 600px) {
+  .main-nav { left: 12px; right: 12px; width: auto; }
   body { font-size: 16px; }
   .diagram { grid-template-columns: 1fr 1fr; }
   .tag img { width: 60px; }
