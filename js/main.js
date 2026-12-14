@@ -23,11 +23,18 @@
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
   });
+  // Close the menu when clicking outside it or pressing Escape
+  function closeMenu() {
+    if (!nav) return;
+    nav.classList.remove("open");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+  }
   document.addEventListener("click", function (e) {
-    document.querySelectorAll(".has-menu.open").forEach(function (li) {
-      if (!li.contains(e.target)) li.classList.remove("open");
-    });
+    if (nav && nav.classList.contains("open") && !nav.contains(e.target) && !toggle.contains(e.target)) closeMenu();
   });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+  // Open the Modules list automatically when you are on a module page
+  document.querySelectorAll(".has-menu.current").forEach(function (li) { li.classList.add("open"); });
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
