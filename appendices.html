@@ -27,7 +27,7 @@
             <li><a href="fuse.html">The Fuse &amp; Power</a></li>
           </ul>
         </li>
-        <li><a href="results.html">Results</a></li>
+        <li><a href="integration.html">Integration</a></li>
         <li><a href="conclusions.html">Conclusions</a></li>
         <li><a href="appendices.html" aria-current="page">Appendices</a></li>
         <li><a href="manual.html">Manual</a></li>
@@ -45,106 +45,47 @@
       <ol>
         <li><a href="#permissions">Appendix A: Permissions</a></li>
         <li><a href="#code">Appendix B: Program listings</a></li>
-        <li><a href="#schematics">Appendix C: Schematics</a></li>
-        <li><a href="#tasks">Appendix D: Tasks by team member</a></li>
-        <li><a href="#references">Appendix E: References</a></li>
+        <li><a href="#tasks">Appendix C: Tasks by team member</a></li>
+        <li><a href="#references">Appendix D: References</a></li>
       </ol>
     </nav>
 
       <section id="permissions">
         <h2>Appendix A: Permissions</h2>
-        <!-- EDIT: keep ONE sentence in each pair below and delete the other.
-             This appendix is required: 5 points are lost for each one missing. -->
         <h3>Course website</h3>
-        <p class="todo">Keep one: &ldquo;The group approves this report for inclusion on the course website.&rdquo; / &ldquo;The group does not approve this report for inclusion on the course website.&rdquo;</p>
+        <p>The group approves this report for inclusion on the course website.</p>
         <h3>Course YouTube channel</h3>
-        <p class="todo">Keep one: &ldquo;The group approves the video for inclusion on the course youtube channel.&rdquo; / &ldquo;The group does not approve the video for inclusion on the course youtube channel.&rdquo;</p>
+        <p>The group approves the video for inclusion on the course youtube channel.</p>
       </section>
 
       <section id="code">
         <h2>Appendix B: Program listings</h2>
-        <p class="todo">Commented C code for each module. Paste it below, or put the source files in a code/ folder in this repo and link them.</p>
-        <details>
-          <summary>The Timer</summary>
-          <pre><code>// [Paste the commented C code for The Timer here,
-// or link to it in the repo, e.g. code/timer/main.c]
-</code></pre>
-        </details>
-        <details>
-          <summary>The Tags (RFID)</summary>
-          <pre><code>// [Paste the commented C code for The Tags (RFID) here,
-// or link to it in the repo, e.g. code/rfid/main.c]
-</code></pre>
-        </details>
-        <details>
-          <summary>The Screen (LCD)</summary>
-          <pre><code>// [Paste the commented C code for The Screen (LCD) here,
-// or link to it in the repo, e.g. code/lcd/main.c]
-</code></pre>
-        </details>
-        <details>
-          <summary>The Buttons</summary>
-          <pre><code>// [Paste the commented C code for The Buttons here,
-// or link to it in the repo, e.g. code/buttons/main.c]
-</code></pre>
-        </details>
-        <details>
-          <summary>Morse Code</summary>
-          <pre><code>// [Paste the commented C code for Morse Code here,
-// or link to it in the repo, e.g. code/morse-code/main.c]
-</code></pre>
-        </details>
-        <details>
-          <summary>The Fuse &amp; Power</summary>
-          <pre><code>// [Paste the commented C code for The Fuse & Power here,
-// or link to it in the repo, e.g. code/fuse/main.c]
-</code></pre>
-        </details>
-      </section>
-
-      <section id="schematics">
-        <h2>Appendix C: Schematics</h2>
-        <p class="todo">Schematics for all hardware outside the Pico boards (e.g. drawn with ExpressPCB). Save images in images/schematics/.</p>
-        <div class="grid-2">
-          <figure><div class="placeholder-fig">[ SCHEMATIC &mdash; The Timer ]</div><figcaption>The Timer</figcaption></figure>
-          <figure><div class="placeholder-fig">[ SCHEMATIC &mdash; The Tags (RFID) ]</div><figcaption>The Tags (RFID)</figcaption></figure>
-          <figure><div class="placeholder-fig">[ SCHEMATIC &mdash; The Screen (LCD) ]</div><figcaption>The Screen (LCD)</figcaption></figure>
-          <figure><div class="placeholder-fig">[ SCHEMATIC &mdash; The Buttons ]</div><figcaption>The Buttons</figcaption></figure>
-          <figure><div class="placeholder-fig">[ SCHEMATIC &mdash; Morse Code ]</div><figcaption>Morse Code</figcaption></figure>
-          <figure><div class="placeholder-fig">[ SCHEMATIC &mdash; The Fuse &amp; Power ]</div><figcaption>The Fuse &amp; Power</figcaption></figure>
-        </div>
+        <!-- EDIT: replace REPO_URL below (both places) with your GitHub repo link -->
+        <p>All of our code can be found in our GitHub repository: <a href="REPO_URL">REPO_URL</a></p>
       </section>
 
       <section id="tasks">
-        <h2>Appendix D: Tasks by team member</h2>
+        <h2>Appendix C: Tasks by team member</h2>
         <table>
           <tr><th>Team member</th><th>Tasks</th></tr>
-          <tr><td>Aish</td><td>[tasks]</td></tr>
-          <tr><td>Keira</td><td>[tasks]</td></tr>
-          <tr><td>Raidul</td><td>[tasks]</td></tr>
+          <tr><td>Aish</td><td>LCD module, RFID module, power harnessing, integration</td></tr>
+          <tr><td>Keira</td><td>Timer module and speaker, buttons module, power harnessing, integration</td></tr>
+          <tr><td>Raidul</td><td>Morse code module, WiFi, mechanical integration, power harnessing</td></tr>
         </table>
       </section>
 
       <section id="references">
-        <h2>Appendix E: References</h2>
-        <p class="todo">Check every link and add the datasheets for the parts you actually used.</p>
-        <h3>Datasheets</h3>
-        <ul>
-          <li><a href="https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf">RP2040 datasheet</a> (Raspberry Pi)</li>
-          <li><a href="https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf">Raspberry Pi Pico W datasheet</a></li>
-          <li><a href="https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf">MFRC522 RFID reader datasheet</a> (NXP)</li>
-          <li>[LCD controller datasheet]</li>
-          <li>[Servo datasheet]</li>
-          <li>[7-segment display / driver datasheet]</li>
-        </ul>
-        <h3>Vendor sites</h3>
-        <ul><li>[vendor links for parts]</li></ul>
+        <h2>Appendix D: References</h2>
         <h3>Code and designs borrowed from others</h3>
-        <ul><li>[course demo code, libraries, 3D models]</li></ul>
+        <ul>
+          <li>Servo: <a href="https://github.com/markushi/pico-servo/blob/main/src/pico_servo.h">pico-servo</a> (markushi)</li>
+          <li>LCD: <a href="https://parthssharma.github.io/Pico/TFTLibrary.html">TFT library for the Raspberry Pi Pico</a> (Parth Sharma)</li>
+          <li>LCD: <a href="https://github.com/adafruit/Adafruit-GFX-Library/blob/master/src/glcdfont.c">glcdfont.c, Adafruit GFX Library</a> (Adafruit)</li>
+          <li>RFID: <a href="https://github.com/BenjaminModica/pico-mfrc522/blob/main/UNLICENSE.md">pico-mfrc522</a> (Benjamin Modica)</li>
+        </ul>
         <h3>Background</h3>
         <ul>
           <li><a href="https://keeptalkinggame.com/">Keep Talking and Nobody Explodes</a> (Steel Crate Games)</li>
-          <li>[other background sites or papers]</li>
         </ul>
       </section>
     </div>
