@@ -89,6 +89,11 @@
 The keypad is a 4-row by 3-column matrix, similar to the one we used in Lab 1 for this course. The rows are driven one at a time and the columns are read. A 330-Ohm resistor on each row projects the pins if two keys in the same column are pressed together. The schematic for this module is given below:
         </p>
 
+        <figure class="photo">
+          <img src="images/modules/morse-code-schematic.jpg" alt="Morse Code module schematic">
+          <figcaption>Schematic.</figcaption>
+        </figure>
+
         <p class>
           The table along with all the components and their purposes are given below:
         </p>
@@ -117,6 +122,11 @@ The keypad is a 4-row by 3-column matrix, similar to the one we used in Lab 1 fo
         <p class>
           We used protothreads so that buzzing the motor never blocks the keypad or the Wi-Fi heartbeat: each thread yields while it waits. The threads and the network callback share volatile flags and counters, each with a single writer, so no locks are needed.
         </p>
+
+        <figure class="photo">
+          <img src="images/modules/morse-code-software-top.jpg" alt="Morse Code Software Top Level">
+          <figcaption>Software Top Level</figcaption>
+        </figure>
 
         <p class>
 Every 30ms the keypad thread drives each row high in turn and reads the three columns, giving a code that is looked up in a table of the 12 keys. A four-state debouncing machine reports a key only after two matching scans, and only once per press. The initial code was taken from Hunter Adams github, and our Lab 1 code debouncing code was used here, and improvised as we needed.
