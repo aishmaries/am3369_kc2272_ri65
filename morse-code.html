@@ -104,8 +104,28 @@ The keypad is a 4-row by 3-column matrix, similar to the one we used in Lab 1 fo
 
       <section id="program">
         <h2>Program details</h2>
-        <p class="todo">How the code is organized: threads/protothreads, interrupts, state machine, timing. Link the full listing in the Appendices.</p>
-      </section>
+        <h3>Top Level</h3>
+        <p>
+          The program runs four protothreads on core 0, each with its own job:
+        </p>
+        <ul>
+          <li><strong>Keypad thread</strong> (every 30 ms): scans the keypad, debounces presses, starts a Morse playback when * is pressed, and checks the digit the player types.</li>
+          <li><strong>Morse thread</strong>: buzzes the secret digit on the vibration motor as dots and dashes.</li>
+          <li><strong>LED thread</strong> (every 20 ms): drives the green LED and the onboard LED to show strikes, solved, and the win or loss.</li>
+          <li><strong>Network thread</strong> (every 100 ms): sends the module's status to the central Pico over Wi-Fi and follows the game state the central sends back.</li>
+        </ul>
+        <p class>
+          We used protothreads so that buzzing the motor never blocks the keypad or the Wi-Fi heartbeat: each thread yields while it waits. The threads and the network callback share volatile flags and counters, each with a single writer, so no locks are needed.
+        </p>
+
+        <p class>
+Every 30ms the keypad thread drives each row high in turn and reads the three columns, giving a code that is looked up in a table of the 12 keys. A four-state debouncing machine reports a key only after two matching scans, and only once per press. The initial code was taken from Hunter Adams github, and our Lab 1 code debouncing code was used here, and improvised as we needed.
+        </p>
+
+        <p class>
+Each round a random digit is picked. Pressing * wakes the Morse thread, which turns the motor on for each dot (200 ms) or dash (600 ms) with a 200ms gap, yielding instead of sleeping. Keys are ignored while it buzzes as part of the game mechanic. After the code has been played, a wrong digit adds a strike. The right digit solves the module and turns on the green LED. 
+        </p>
+        </section>
 
       <section id="tricky">
         <h2>What was tricky</h2>
