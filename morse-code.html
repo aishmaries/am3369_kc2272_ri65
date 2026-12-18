@@ -139,17 +139,30 @@ Each round a random digit is picked. Pressing * wakes the Morse thread, which tu
 
       <section id="tricky">
         <h2>What was tricky</h2>
-        <p class="todo">The parts of the code or hardware that were hardest to get right, and how you solved them.</p>
+        <p class>This module required debouncing the keypad which is a somewhat tricky algorithm. But we were able to reuse our code from Lab 1 which allowed us to implement it quickly. </p>
       </section>
 
       <section id="didnt-work">
         <h2>Things that did not work</h2>
-        <p class="todo">Approaches you tried and abandoned, and why.</p>
+        <p class>For this module, I tried to power the motor using an GPIO. But soon we realized it was not producing enough current. Thus, we decided to power it using 5V and use a transistor to control it.</p>
       </section>
 
       <section id="borrowed">
         <h2>Code and designs from others</h2>
-        <p class="todo">Name every library, course example, or design you used (for example, course demo code or a sensor library), with links.</p>
+        <ul>
+          <li>
+            <strong>Keypad scanning:</strong> adapted from the ECE 4760 keypad example by V. Hunter Adams
+            (<a href="https://vanhunteradams.com/Pico/Keypad/Keypad.html">Keypad</a>). We kept its approach of driving
+            the four row pins one at a time and reading the three column pins with pull-downs, using the same pins
+            (GP9&ndash;GP15), and its table of keycodes for each key.
+          </li>
+          <li>
+            <strong>Debouncing:</strong> the keypad thread uses the four-state debouncing state machine from the same page
+            (<a href="https://vanhunteradams.com/Pico/Keypad/Keypad.html">Keypad, Debouncing section</a>): <em>not pressed</em>,
+            <em>maybe pressed</em>, <em>pressed</em> and <em>maybe not pressed</em>. A key only counts as pressed after it
+            reads the same on two scans in a row, 30 ms apart, so a bouncing contact is never read as two presses.
+          </li>
+        </ul>
       </section>
 
       <section id="ai">
