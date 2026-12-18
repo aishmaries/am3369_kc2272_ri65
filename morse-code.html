@@ -27,7 +27,7 @@
             <li><a href="fuse.html">The Fuse &amp; Power</a></li>
           </ul>
         </li>
-        <li><a href="results.html">Results</a></li>
+        <li><a href="integration.html">Integration</a></li>
         <li><a href="conclusions.html">Conclusions</a></li>
         <li><a href="appendices.html">Appendices</a></li>
         <li><a href="manual.html">Manual</a></li>
@@ -51,7 +51,7 @@
           <h3>Module spec</h3>
           <dl>
             <dt>Built by</dt><dd>Raidul Islam</dd>
-            <dt>Parts on the panel</dt><dd>3&times;4 keypad, small vibration motor green &ldquo;solved&rdquo; LED</dd>
+            <dt>Parts on the panel</dt><dd>3&times;4 keypad, small vibration motor, green &ldquo;solved&rdquo; LED</dd>
             <dt>Microcontroller</dt><dd>Pico W</dd>
             <dt>Manual</dt><dd><a href="manual.html#page-4">Page 4</a></dd>
           </dl>
@@ -74,7 +74,7 @@
 
       <section id="overview">
         <h2>Overview</h2>
-        <p class>
+        <p>
           The keypad module is one of our puzzle modules for the bomb defusal game. In this module, when we press * on a 3x4 keypad, a vibration motor will buzz a secret digit (0-9) in Morse code, and the player has to type the digit back in the keypad. A wrong digit is a strike and the right one solves the module. This also communicates with the central pico using Wi-Fi.
         </p>
         
@@ -82,11 +82,11 @@
 
       <section id="hardware">
         <h2>Hardware details</h2>
-                <p class>
-          Similar to other modules, this also uses a Pico W along with a 3x4 keypad, a coin vibrator motor and a green LED. A GPIO can only supply up to a few milliamps, while the motor needs much more. So the motor is switched by an NPN transistor driven from a GPIO through a 1kOhm resistor. The motor coil is an inductor, so turning it off produces a reverse voltage spike. For that we use a diode across the motor that gives that current a safe path.
+                <p>
+          Similar to other modules, this also uses a Pico W along with a 3x4 keypad, a coin vibrator motor and a green LED. A GPIO can only supply up to a few milliamps, while the motor needs much more. So the motor is switched by an NPN transistor driven from a GPIO through a 1 k&Omega; resistor. The motor coil is an inductor, so turning it off produces a reverse voltage spike. For that we use a diode across the motor that gives that current a safe path.
         </p>
-        <p class>
-The keypad is a 4-row by 3-column matrix, similar to the one we used in Lab 1 for this course. The rows are driven one at a time and the columns are read. A 330-Ohm resistor on each row projects the pins if two keys in the same column are pressed together. The schematic for this module is given below:
+        <p>
+The keypad is a 4-row by 3-column matrix, similar to the one we used in Lab 1 for this course. The rows are driven one at a time and the columns are read. A 330 &Omega; resistor on each row protects the pins if two keys in the same column are pressed together. The schematic for this module is given below:
         </p>
 
         <figure class="photo">
@@ -94,16 +94,16 @@ The keypad is a 4-row by 3-column matrix, similar to the one we used in Lab 1 fo
           <figcaption>Schematic.</figcaption>
         </figure>
 
-        <p class>
+        <p>
           The table along with all the components and their purposes are given below:
         </p>
         <table>
-          <tr><th>Component</th><th>Purpose</th>
-          <tr><td>Keypad</td><td>Player input</td>
-          <tr><td>Vibration Motor</td><td>Buzzes the morse code</td>
-          <tr><td>2N3904 transistor</td><td>Switches the motor current</td>
-          <tr><td>1N4148 diode</td><td>Absorbs the motor’s turn-off spike</td>
-          <tr><td>Green LED</td><td>Lights when the module is solved.</td>
+          <tr><th>Component</th><th>Purpose</th></tr>
+          <tr><td>Keypad</td><td>Player input</td></tr>
+          <tr><td>Vibration Motor</td><td>Buzzes the morse code</td></tr>
+          <tr><td>2N3904 transistor</td><td>Switches the motor current</td></tr>
+          <tr><td>1N4148 diode</td><td>Absorbs the motor’s turn-off spike</td></tr>
+          <tr><td>Green LED</td><td>Lights when the module is solved.</td></tr>
         </table>
       </section>
 
@@ -119,7 +119,7 @@ The keypad is a 4-row by 3-column matrix, similar to the one we used in Lab 1 fo
           <li><strong>LED thread</strong> (every 20 ms): drives the green LED and the onboard LED to show strikes, solved, and the win or loss.</li>
           <li><strong>Network thread</strong> (every 100 ms): sends the module's status to the central Pico over Wi-Fi and follows the game state the central sends back.</li>
         </ul>
-        <p class>
+        <p>
           We used protothreads so that buzzing the motor never blocks the keypad or the Wi-Fi heartbeat: each thread yields while it waits. The threads and the network callback share volatile flags and counters, each with a single writer, so no locks are needed.
         </p>
 
@@ -128,23 +128,23 @@ The keypad is a 4-row by 3-column matrix, similar to the one we used in Lab 1 fo
           <figcaption>Software Top Level</figcaption>
         </figure>
 
-        <p class>
-Every 30ms the keypad thread drives each row high in turn and reads the three columns, giving a code that is looked up in a table of the 12 keys. A four-state debouncing machine reports a key only after two matching scans, and only once per press. The initial code was taken from Hunter Adams github, and our Lab 1 code debouncing code was used here, and improvised as we needed.
+        <p>
+Every 30ms the keypad thread drives each row high in turn and reads the three columns, giving a code that is looked up in a table of the 12 keys. A four-state debouncing machine reports a key only after two matching scans, and only once per press. The scanning code is adapted from Hunter Adams' keypad example, and the debouncing comes from our Lab 1 code, modified for this module.
         </p>
 
-        <p class>
+        <p>
 Each round a random digit is picked. Pressing * wakes the Morse thread, which turns the motor on for each dot (200 ms) or dash (600 ms) with a 200ms gap, yielding instead of sleeping. Keys are ignored while it buzzes as part of the game mechanic. After the code has been played, a wrong digit adds a strike. The right digit solves the module and turns on the green LED. 
         </p>
         </section>
 
       <section id="tricky">
         <h2>What was tricky</h2>
-        <p class>This module required debouncing the keypad which is a somewhat tricky algorithm. But we were able to reuse our code from Lab 1 which allowed us to implement it quickly. </p>
+        <p>This module required debouncing the keypad which is a somewhat tricky algorithm. But we were able to reuse our code from Lab 1 which allowed us to implement it quickly. </p>
       </section>
 
       <section id="didnt-work">
         <h2>Things that did not work</h2>
-        <p class>For this module, I tried to power the motor using an GPIO. But soon we realized it was not producing enough current. Thus, we decided to power it using 5V and use a transistor to control it.</p>
+        <p>We first tried to drive the motor straight from a GPIO pin, but it could not supply enough current. So we powered it from 5 V instead and used a transistor to switch it.</p>
       </section>
 
       <section id="borrowed">
